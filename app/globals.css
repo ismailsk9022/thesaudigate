@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   ROOT THEME VARIABLES
+   =============================== */
+:root {
+    /* Brand Gradient */
+    --primary-emerald: #059669;
+    /* emerald-600 */
+    --primary-green: #22c55e;
+    /* green-500 */
+    --primary-teal: #0d9488;
+    /* teal-600 */
+
+    /* Text & Background */
+    --text-main: #000000;
+    --text-muted: #475569;
+    /* slate-600 */
+    --bg-main: #ffffff;
+}
+
+/* ===============================
+   BASE STYLES
+   =============================== */
+html,
+body {
+    @apply antialiased text-black bg-white;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+}
+
+/* ===============================
+   LAYOUT HELPERS
+   =============================== */
+.container {
+    @apply max-w-7xl mx-auto px-4;
+}
+
+main,
+.main-bg {
+    background-color: var(--bg-main);
+}
+
+/* ===============================
+   SECTION SPACING (🔥 IMPORTANT)
+   Controls gap between ALL sections
+   =============================== */
+@layer components {
+    .section {
+        @apply py-12 sm:py-14 lg:py-16;
+    }
+
+    .section-tight {
+        @apply py-8 sm:py-10 lg:py-12;
+    }
+
+    .section-loose {
+        @apply py-16 sm:py-18 lg:py-20;
+    }
+}
+
+/* ===============================
+   BUTTONS
+   =============================== */
+.btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300 shadow-md hover:-translate-y-0.5;
+    background-image: linear-gradient(to right,
+            var(--primary-emerald),
+            var(--primary-green),
+            var(--primary-teal));
+}
+
+.btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold text-emerald-700 bg-white border border-emerald-500/30 transition-all duration-300 shadow-md hover:-translate-y-0.5;
+}
+
+/* ===============================
+   BRAND GRADIENT TEXT
+   =============================== */
+.text-brand-gradient {
+    background-image: linear-gradient(to right,
+            var(--primary-emerald),
+            var(--primary-green),
+            var(--primary-teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===============================
+   HERO BACKGROUND HELPER
+   =============================== */
+.hero-bg {
+    background-image: url("/images/hero-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ===============================
+   SCROLLBAR UTILITIES
+   =============================== */
+@layer utilities {
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
